@@ -17,6 +17,17 @@ class ArchitectureDoc(BaseModel):
     api_endpoints: str = Field(description="Key API endpoint designs")
     folder_structure: str = Field(description="Project folder structure")
 
+class ModuleFile(BaseModel):
+    path: str
+    purpose: str
+    exports: List[str]
+
+class ModulePlan(BaseModel):
+    module_name: str
+    files: List[ModuleFile]
+    dependencies: List[str]
+    api_routes: List[str]    
+
 
 class CodeReview(BaseModel):
     """Output from the Reviewer."""
