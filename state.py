@@ -11,23 +11,24 @@ class ModuleList(BaseModel):
 
 
 class ArchitectureDoc(BaseModel):
-    """Output from the Architect."""
     tech_stack: str = Field(description="Primary tech stack")
     db_schema: str = Field(description="Database schema definitions")
     api_endpoints: str = Field(description="Key API endpoint designs")
     folder_structure: str = Field(description="Project folder structure")
-
+    architecture_diagram: str = Field(
+        description="Text-based architecture diagram"
+    )
+    
 class ModuleFile(BaseModel):
     path: str
     purpose: str
-    exports: List[str]
+    exports: List[str] = Field(default_factory=list)
 
 class ModulePlan(BaseModel):
     module_name: str
     files: List[ModuleFile]
-    dependencies: List[str]
-    api_routes: List[str]    
-
+    dependencies: List[str] = Field(default_factory=list)
+    api_routes: List[str] = Field(default_factory=list)
 
 class CodeReview(BaseModel):
     """Output from the Reviewer."""

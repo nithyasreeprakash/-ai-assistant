@@ -17,8 +17,13 @@ load_dotenv()
 
 # ─── LLM Configuration ───
 
+
 BASE_URL = os.getenv("OLLAMA_BASE_URL", "https://ollama.com")
 MODEL_NAME = os.getenv("OLLAMA_MODEL", "minimax-m2.1:cloud")
+
+print("BASE_URL =", os.getenv("OLLAMA_BASE_URL"))
+print("MODEL =", os.getenv("OLLAMA_MODEL"))
+print("API KEY EXISTS =", bool(os.getenv("OLLAMA_API_KEY")))
 
 llm = ChatOllama(base_url=BASE_URL, model=MODEL_NAME, temperature=0)
 
@@ -534,9 +539,8 @@ def fixer_node(state: SoftwareState):
         "fix_attempts": attempts,
     }
 
-
 # ═══════════════════════════════════════════════
-# NODE 7 — COMPLETE MODULE  (the bug fix)
+# NODE 7 — COMPLETE MODULE  
 # ═══════════════════════════════════════════════
 
 
